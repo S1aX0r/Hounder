@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+hounder.toml
+/data
+/exports
+**/__pycache__
+.venv
+venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+dist
+build
+*.db
+*.log

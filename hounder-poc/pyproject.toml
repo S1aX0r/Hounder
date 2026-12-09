@@ -1,0 +1,95 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hounder"
+version = "0.1.0.dev0"
+description = "Modular, privacy-conscious OSINT collection and analysis platform (proof of concept)"
+readme = "DEVELOPMENT.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.11"
+authors = [{ name = "Hounder contributors" }]
+keywords = ["osint", "threat-intelligence", "cli", "qr", "ioc"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "typer>=0.26",          # >=0.26 vendors click; do not add click separately
+    "rich>=13.8",
+    "pydantic>=2.7",
+    "httpx[socks]>=0.28",   # one client for sync/async + SOCKS5; replaces requests/aiohttp
+    "feedparser>=6.0.11",
+    "beautifulsoup4>=4.12",
+    "SQLAlchemy>=2.0",
+    "idna>=3.7",            # IDNA 2008/UTS46 host handling in offline link analysis
+]
+
+[project.optional-dependencies]
+# QR decoding. pyzbar needs the system library (apt install libzbar0);
+# zxing-cpp ships self-contained wheels and is used as a fallback.
+qr = ["Pillow>=10.3", "pyzbar>=0.1.9"]
+qr-portable = ["Pillow>=10.3", "zxing-cpp>=3.2"]
+postgres = ["psycopg[binary]>=3.1"]
+dev = [
+    "pytest>=8",
+    "segno>=1.6",           # generates QR fixtures in tests
+    "Pillow>=10.3",
+    "zxing-cpp>=3.2",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+hounder = "hounder.cli:main"
+
+# Third-party connectors register here, e.g. in their own pyproject:
+# [project.entry-points."hounder.connectors"]
+# mastodon = "hounder_mastodon:MastodonConnector"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hounder"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/hounder", "tests", "DEVELOPMENT.md", "hounder.example.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "SIM", "RUF"]
+ignore = [
+    "E501",   # line length is the formatter's job; long literals/URLs are fine
+    "SIM905", # whitespace-separated word lists read better than long list literals
+    "S101",   # asserts are fine in tests
+    "RUF001", # ambiguous unicode is intentional in homograph tests/patterns
+    "RUF012",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "BLE"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+packages = ["hounder"]
+plugins = ["pydantic.mypy"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["feedparser.*", "pyzbar.*", "zxingcpp.*", "segno.*"]
+ignore_missing_imports = true

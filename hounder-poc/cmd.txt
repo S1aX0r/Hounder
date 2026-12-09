@@ -1,0 +1,5 @@
+pip install -e '.[dev]' && cp hounder.example.toml hounder.toml
+hounder collect --input examples/   # bundled fictitious threat-intel data, offline
+hounder analyze --timeline
+hounder export -f html -o exports/report.html
+hounder network validate

@@ -1,0 +1,64 @@
+# Hounder example configuration. Copy to hounder.toml (git-ignored) and adjust.
+#
+# House rule: never commit secrets. Anything sensitive comes from the environment via
+# ${VAR} or ${VAR:-default}; Hounder refuses to load a file with inline credentials.
+
+[general]
+# Relative paths resolve against this file's directory. The Docker image sets HOUNDER_DATA_DIR=/data.
+data_dir = "${HOUNDER_DATA_DIR:-./data}"            # research archive, created 0700
+# database_url = "${HOUNDER_DATABASE_URL}"   # e.g. postgresql+psycopg://... (extra: postgres)
+log_file = "${HOUNDER_DATA_DIR:-./data}/hounder.log"  # collection + network audit log (0600)
+log_level = "INFO"
+
+[network]
+# Examples: socks5h://127.0.0.1:9050 (Tor), socks5h://127.0.0.1:1080 (Shadowsocks sslocal),
+# http://proxy.internal:3128. Put credentials in the env var, not here.
+proxy = "${HOUNDER_PROXY_URL:-}"
+verify_tls = true
+# ca_bundle = "./certs/corp-ca.pem"
+connect_timeout = 10
+read_timeout = 30
+total_timeout = 120                 # whole transfer; stops slow-drip servers
+max_response_bytes = 10_000_000     # enforced on decompressed bytes
+max_redirects = 5
+request_delay_seconds = 1.0         # politeness delay per host
+respect_robots_txt = true
+allow_private_addresses = false
+test_url = "https://example.com/"
+# user_agent = "Hounder/0.1 (+https://github.com/S1aX0r/Hounder)"   # honest UA by default
+
+[analysis]
+# Drop "email"/"hashtag" if your legal basis does not cover personal data (data minimisation).
+entity_kinds = ["domain", "ipv4", "ipv6", "email", "md5", "sha1", "sha256", "sha512",
+                "cve", "attack_technique", "hashtag"]
+# suspicious_tlds = ["zip", "mov", "top", "xyz"]
+# url_shorteners = ["bit.ly", "t.co", "tinyurl.com"]
+
+# ---------------------------------------------------------------------------------------
+# Sources. `hounder collect` runs every enabled source; `-s NAME` picks specific ones.
+
+[[sources]]
+name = "cisa-advisories"
+connector = "rss"
+url = "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+limit = 25
+
+[[sources]]
+name = "reddit-netsec"
+connector = "rss"
+url = "https://www.reddit.com/r/netsec/.rss"     # Reddit's public RSS; mind their API terms
+enabled = false
+
+[[sources]]
+name = "hounder-repo"
+connector = "github"
+url = "https://github.com/S1aX0r/Hounder"
+[sources.options]
+token_env = "HOUNDER_GITHUB_TOKEN"   # name of the env var; unset = anonymous (60 req/h)
+max_releases = 5
+
+[[sources]]
+name = "example-page"
+connector = "web"
+url = "https://example.com/"
+enabled = false

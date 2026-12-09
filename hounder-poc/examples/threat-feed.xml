@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample data for the Hounder PoC. All indicators are fictitious or use documentation
+     ranges (RFC 5737 IPs, example.* domains). Nothing here is ever fetched. -->
+<rss version="2.0">
+  <channel>
+    <title>Example Threat Intel Blog</title>
+    <link>https://intel.example.com/</link>
+    <description>Fictitious advisories used as Hounder sample data</description>
+    <item>
+      <title>Phishing kit targets payroll portals</title>
+      <link>https://intel.example.com/2026/12/payroll-kit?utm_source=rss</link>
+      <guid isPermaLink="false">intel-2026-12-01-payroll</guid>
+      <pubDate>Tue, 01 Dec 2026 09:30:00 GMT</pubDate>
+      <author>analyst@intel.example.com (Example Analyst)</author>
+      <category>phishing</category>
+      <category>credential-theft</category>
+      <description><![CDATA[
+        <p>A kit hosted at <code>hxxps://payroll-login[.]example[.]top/auth?next=https%3A%2F%2Fpayroll.example.com%2F</code>
+        harvests credentials and relays them to 198.51.100.23 over port 8443.</p>
+        <p>Lure documents link to <a href="https://cdn.example.net/files/salary-review.pdf.exe">salary-review.pdf</a>
+        (sha256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08).</p>
+        <p>Technique: T1566.002 (spearphishing link). Tracked as CVE-2026-0001. #phishing #payroll</p>
+      ]]></description>
+    </item>
+    <item>
+      <title>QR-code stickers on parking meters redirect to fake payment pages</title>
+      <link>https://intel.example.com/2026/12/quishing-meters</link>
+      <guid isPermaLink="false">intel-2026-12-03-quishing</guid>
+      <pubDate>Thu, 03 Dec 2026 14:00:00 GMT</pubDate>
+      <category>quishing</category>
+      <description><![CDATA[
+        <p>Stickers encode a shortened link (https://bit.ly/example-meter) that lands on
+        <a href="http://pay-parking.example.com.secure-pay.example.zip/checkout">a lookalike checkout</a>.
+        Report suspicious stickers to the city. #quishing</p>
+      ]]></description>
+    </item>
+    <item>
+      <title>Advisory: device-code phishing wave against M365 tenants</title>
+      <link>https://intel.example.com/2026/12/device-code</link>
+      <guid isPermaLink="false">intel-2026-12-05-devicecode</guid>
+      <pubDate>Sat, 05 Dec 2026 08:15:00 GMT</pubDate>
+      <category>identity</category>
+      <description><![CDATA[
+        <p>Victims receive a "secure document" email from helpdesk@example.net asking them to enter
+        a code at https://microsoft.com/devicelogin. Observed infrastructure: 203.0.113.77,
+        2001:db8:4f::23. Technique T1528. Detection notes at https://docs.example.org/kql#device-code</p>
+      ]]></description>
+    </item>
+  </channel>
+</rss>

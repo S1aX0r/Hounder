@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sample data: an Atom aggregator that syndicates one of the threat-feed.xml posts verbatim,
+     so `hounder analyze --duplicates` has something to find. Fictitious. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Security Aggregator</title>
+  <id>urn:example:aggregator</id>
+  <updated>2026-12-02T07:00:00Z</updated>
+  <link href="https://aggregator.example.org/"/>
+  <entry>
+    <title>Phishing kit targets payroll portals</title>
+    <id>urn:example:aggregator:payroll-kit</id>
+    <link href="https://aggregator.example.org/r/payroll-kit"/>
+    <updated>2026-12-02T07:00:00Z</updated>
+    <content type="html"><![CDATA[
+        <p>A kit hosted at <code>hxxps://payroll-login[.]example[.]top/auth?next=https%3A%2F%2Fpayroll.example.com%2F</code>
+        harvests credentials and relays them to 198.51.100.23 over port 8443.</p>
+        <p>Lure documents link to <a href="https://cdn.example.net/files/salary-review.pdf.exe">salary-review.pdf</a>
+        (sha256 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08).</p>
+        <p>Technique: T1566.002 (spearphishing link). Tracked as CVE-2026-0001. #phishing #payroll</p>
+    ]]></content>
+  </entry>
+</feed>
