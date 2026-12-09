@@ -25,7 +25,7 @@ request_delay_seconds = 1.0         # politeness delay per host
 respect_robots_txt = true
 allow_private_addresses = false
 test_url = "https://example.com/"
-# user_agent = "Hounder/0.1 (+https://github.com/S1aX0r/Hounder)"   # honest UA by default
+# user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36"   # Windows UA by default
 
 [analysis]
 # Drop "email"/"hashtag" if your legal basis does not cover personal data (data minimisation).
